@@ -111,31 +111,31 @@ export const Calculator: FC = () => {
     { label: 'MC', handler: () => handleMemory('MC'), className: 'bg-secondary text-secondary-foreground hover:bg-secondary/80' },
     { label: 'MR', handler: () => handleMemory('MR'), className: 'bg-secondary text-secondary-foreground hover:bg-secondary/80' },
     { label: 'M-', handler: () => handleMemory('M-'), className: 'bg-secondary text-secondary-foreground hover:bg-secondary/80' },
-    { label: 'M+', handler: () => handleMemory('M+'), className: 'bg-accent hover:bg-accent/90' },
+    { label: 'M+', handler: () => handleMemory('M+'), className: 'bg-accent text-accent-foreground hover:bg-accent/90' },
     
     { label: 'C', handler: clearDisplay, className: 'bg-destructive text-destructive-foreground hover:bg-destructive/90' },
     { label: '±', handler: () => setDisplayValue(String(parseFloat(displayValue) * -1)), className: 'bg-secondary text-secondary-foreground hover:bg-secondary/80' },
     { label: '%', handler: () => setDisplayValue(String(parseFloat(displayValue) / 100)), className: 'bg-secondary text-secondary-foreground hover:bg-secondary/80' },
-    { label: '÷', handler: () => performOperation('÷'), className: 'bg-accent hover:bg-accent/90' },
+    { label: '÷', handler: () => performOperation('÷'), className: 'bg-accent text-accent-foreground hover:bg-accent/90' },
 
     { label: '7', handler: () => inputDigit('7') },
     { label: '8', handler: () => inputDigit('8') },
     { label: '9', handler: () => inputDigit('9') },
-    { label: '×', handler: () => performOperation('×'), className: 'bg-accent hover:bg-accent/90' },
+    { label: '×', handler: () => performOperation('×'), className: 'bg-accent text-accent-foreground hover:bg-accent/90' },
     
     { label: '4', handler: () => inputDigit('4') },
     { label: '5', handler: () => inputDigit('5') },
     { label: '6', handler: () => inputDigit('6') },
-    { label: '-', handler: () => performOperation('-'), className: 'bg-accent hover:bg-accent/90' },
+    { label: '-', handler: () => performOperation('-'), className: 'bg-accent text-accent-foreground hover:bg-accent/90' },
     
     { label: '1', handler: () => inputDigit('1') },
     { label: '2', handler: () => inputDigit('2') },
     { label: '3', handler: () => inputDigit('3') },
-    { label: '+', handler: () => performOperation('+'), className: 'bg-accent hover:bg-accent/90' },
+    { label: '+', handler: () => performOperation('+'), className: 'bg-accent text-accent-foreground hover:bg-accent/90' },
 
     { label: '0', handler: () => inputDigit('0'), className: 'col-span-2' },
     { label: '.', handler: inputDecimal },
-    { label: '=', handler: handleEquals, className: 'bg-accent hover:bg-accent/90' },
+    { label: '=', handler: handleEquals, className: 'bg-accent text-accent-foreground hover:bg-accent/90' },
   ];
   
   const getDisplayFontSize = () => {
@@ -145,12 +145,15 @@ export const Calculator: FC = () => {
   }
 
   return (
-    <div className="w-full max-w-xs mx-auto text-foreground">
-        <h1 className="text-4xl font-bold text-center mb-4 text-primary font-headline">SimpleCalc</h1>
-        <Card className="shadow-2xl rounded-2xl overflow-hidden bg-card border-2 border-primary/10">
-            <CardContent className="p-4 space-y-4">
-                <div className="bg-primary/10 rounded-lg text-right p-4 font-mono h-24 flex items-end justify-end break-all overflow-hidden">
-                    <span className={cn("transition-all", getDisplayFontSize())}>{displayValue}</span>
+    <div className="w-full max-w-xs mx-auto text-foreground font-code">
+        <div className="text-center mb-2">
+            <h1 className="text-4xl font-bold text-primary inline-block mr-2">CASIO</h1>
+            <p className="text-xs text-muted-foreground">ELECTRONIC CALCULATOR</p>
+        </div>
+        <Card className="shadow-2xl rounded-lg overflow-hidden bg-card border-2 border-primary/20">
+            <CardContent className="p-2 space-y-2">
+                <div className="bg-green-900/50 rounded-md text-right p-4 font-mono h-24 flex items-end justify-end break-all overflow-hidden border-2 border-black/20">
+                    <span className={cn("transition-all text-lime-300", getDisplayFontSize())}>{displayValue}</span>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                     {buttons.map(({ label, handler, className }) => (
@@ -158,7 +161,7 @@ export const Calculator: FC = () => {
                             key={label}
                             onClick={handler}
                             className={cn(
-                                "h-16 text-2xl rounded-lg shadow-md transition-transform transform active:scale-95 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background",
+                                "h-14 text-xl rounded-md shadow-inner transition-transform transform active:scale-95 focus:ring-1 focus:ring-ring focus:ring-offset-1 focus:ring-offset-background",
                                 className,
                                 !className && 'bg-primary text-primary-foreground hover:bg-primary/90'
                             )}
